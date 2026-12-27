@@ -59,7 +59,8 @@ canvas{display:block}
 #paper .trio{grid-template-columns:repeat(3,1fr);gap:6px;width:auto;min-width:0;max-width:none;margin:0 -16px;padding:24px 8px;background:repeating-linear-gradient(90deg,#0000 0 5px,#fbf3e2 5px 15px,#0000 15px 22px) left top 7px/100% 11px no-repeat,repeating-linear-gradient(90deg,#0000 0 5px,#fbf3e2 5px 15px,#0000 15px 22px) left bottom 7px/100% 11px no-repeat,#17120f}
 h1::after{content:"lovingly yours, yiyi";display:block;font:700 14px/1.2 Gaegu,cursive;color:#fff4e0;text-shadow:none;margin-top:4px}
 #paper h2{font:700 22px/1.2 Gaegu,cursive;margin-bottom:8px}
-#card.surat{padding:8px}
+#card{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#card.surat{padding:8px 8px calc(84px + env(safe-area-inset-bottom,0px))}
 #paper.surat{width:min(100%,520px);max-height:none;overflow:hidden;padding:48px 14px 12px;font-size:16px}
 #paper.surat .letter{font:600 22px/1.3 Caveat,cursive;padding:0 2px 0 18px;background:linear-gradient(90deg,#0000 8px,#c2213f77 8px 10px,#0000 10px),repeating-linear-gradient(#0000 0 calc(1.3em - 1px),#5a7fb055 calc(1.3em - 1px) 1.3em)}
 #paper.surat p{font-size:16px}
@@ -352,7 +353,7 @@ function tampil(){
 }
 function pasSurat(){
   const paper = $('paper'); if($('card').hidden || !paper.classList.contains('surat')) return;
-  const isi = paper.querySelector('.letter'), max = $('card').clientHeight - 28;
+  const isi = paper.querySelector('.letter'), gaya = getComputedStyle($('card')), max = $('card').clientHeight - parseFloat(gaya.paddingTop) - parseFloat(gaya.paddingBottom) - 16;
   isi.style.minHeight = ''; halaman = []; hal = 0;
   let teks = '';
   for(const kata of D.surat.split(/(\s+)/)){
