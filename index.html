@@ -9,7 +9,7 @@
 <style>
 *{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1d3f8f,#070b22 75%);color:#fff4e0;font:20px/1.4 Gaegu,cursive;text-align:center;user-select:none;-webkit-user-select:none}
-h1{font:clamp(20px,6vw,30px) Bungee,cursive;color:#fff;text-shadow:0 3px 0 #c8102e;padding:14px 10px 0}
+h1{font:clamp(20px,6vw,30px) Bungee,cursive;color:#fff;text-shadow:0 3px 0 #c8102e;padding:14px 10px 0;white-space:pre-line}
 #view{flex:1;min-height:0;touch-action:none}
 canvas{display:block}
 #msg{min-height:56px;padding:4px 16px}
@@ -104,7 +104,7 @@ const DATA = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $ = id => document.getElementById(id), D = DATA, T = THREE, say = t => $('msg').textContent = t;
-$('title').textContent = `${D.teks.judul}, ${D.penerima}`; say(D.teks.koin);
+$('title').textContent = `${D.teks.judul}\n${D.penerima}`; say(D.teks.koin);
 
 const R = new T.WebGLRenderer({antialias:true, alpha:true}); R.setPixelRatio(Math.min(devicePixelRatio,1.5)); $('view').append(R.domElement);
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(35,1,.1,100);
